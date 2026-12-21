@@ -14,7 +14,9 @@ button,select{font:inherit;border:1px solid #0f4c47;border-radius:6px;padding:6p
 button.on{background:#0f4c47;color:#fff}
 article{background:#fff;padding:12px 14px;margin-bottom:8px;border-radius:8px;border-inline-start:5px solid #7fa8a3}
 article.late{border-color:#c2410c}article h3{margin:0;font-size:16px}small{color:#56706d;display:block}
-p{white-space:pre-wrap;margin:6px 0}#msg{color:#9a3412}[hidden]{display:none!important}
+p{white-space:pre-wrap;margin:6px 0}#msg{color:#9a3412}#form{background:#fff;padding:14px;border-radius:8px;display:grid;gap:10px}input,textarea{font:inherit;width:100%;padding:6px;border:1px solid #9bb5b2;border-radius:6px}
+#people{display:flex;flex-wrap:wrap;gap:12px}#people input{width:auto}progress{width:100%;accent-color:#0f4c47}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -25,6 +27,16 @@ p{white-space:pre-wrap;margin:6px 0}#msg{color:#9a3412}[hidden]{display:none!imp
   <div id="stats"></div><nav id="nav"></nav>
   <select id="person" aria-label="فیلتر همکار"></select>
   <div id="list"></div>
+  <div id="form" hidden>
+    <label>عنوان وظیفه<input id="f-title"></label>
+    <div>مسئول<div id="people"></div></div>
+    <label>دسته‌بندی<input id="f-category"></label>
+    <label>تاریخ (شمسی)<input id="f-date" dir="ltr"></label>
+    <label>ساعت تحویل (چند نوبت: 09:00, 14:00)<input id="f-time" dir="ltr" placeholder="14:00"></label>
+    <label>تکرار<select id="f-freq"><option value="">یک‌بار</option><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select></label>
+    <label>توضیحات<textarea id="f-note" rows="3"></textarea></label>
+    <button id="f-save" class="on">ثبت وظیفه</button>
+  </div>
 </div>
 </main>
 <script>
@@ -33,7 +45,8 @@ const CLIENT_ID = '597457667169-d4cp6q9coa0aa65hvkbv71s13d2f6j77.apps.googleuser
 const API_URL = 'https://script.google.com/macros/s/AKfycbyBvnG_-jrXt5olNmXEabZN83OcpaRQI-DMiHD3IKHLvF9F7B735vVYH64GqC4Reovv3Q/exec';
 
 const $ = id => document.getElementById(id);
-let token = '', data, tab = 'today', busy = false;
+let token = '', data, tab = 'today', busy = false, key = '';
+const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 
 function start() {
   google.accounts.id.initialize({ client_id: CLIENT_ID, auto_select: true,
@@ -59,6 +72,7 @@ async function call(body) {
     $('msg').textContent = e instanceof TypeError ? 'ارتباط با سرور برقرار نشد.' : e.message;
   }
   busy = false;
+  return !$('msg').textContent;
 }
 
 // همه متن‌ها با textContent درج می‌شوند (جلوگیری از تزریق کد)
@@ -76,7 +90,7 @@ function render() {
   $('stats').replaceChildren();
   [['کل امروز', s.total], ['انجام‌شده', s.done], ['باقی‌مانده', s.remaining], ['تأخیردار', s.late], ['درصد انجام', s.percent]]
     .forEach(([k, v]) => { const d = el('div', '', $('stats')); el('b', v.toLocaleString('fa'), d); d.append(k); });
-  const tabs = { today: 'امروز و معوق', future: 'آینده', done: 'انجام‌شده' };
+  const tabs = { today: 'امروز و معوق', future: 'آینده', done: 'انجام‌شده', new: '+ وظیفه جدید' };
   if (data.people.length) tabs.team = 'عملکرد تیم';
   $('nav').replaceChildren();
   Object.entries(tabs).forEach(([k, label]) => {
@@ -89,16 +103,23 @@ function render() {
   const sel = $('person'), chosen = sel.value;
   sel.replaceChildren(new Option('همه افراد مجاز', ''), ...data.people.map(p => new Option(p.name)));
   sel.value = chosen;
-  sel.hidden = !data.people.length || tab === 'team';
+  sel.hidden = !data.people.length || tab === 'team' || tab === 'new';
   sel.onchange = render;
 
   const list = $('list');
   list.replaceChildren();
+  $('form').hidden = tab !== 'new';
+  if (tab === 'new') return renderForm();
   if (tab === 'team') {
-    data.people.forEach(p => {
+    [...data.people].sort((x, y) => y.late - x.late || x.percent - y.percent).forEach(p => {
       const a = el('article', '', list);
+      if (p.late) a.className = 'late';
       el('h3', p.name, a);
-      el('small', `امروز ${p.done} از ${p.total} (${p.percent}٪)، تأخیردار: ${p.late}`, a);
+      const bar = el('progress', '', a); bar.max = 100; bar.value = p.percent;
+      const n = k => data[k].filter(t => t.owner === p.name).length;
+      el('small', `امروز ${p.done} از ${p.total} انجام شده | تأخیردار: ${p.late} | آینده: ${n('future')} | کل سوابق اخیر: ${n('done')}`, a);
+      const show = (label, where) => el('button', label, a).onclick = () => { tab = where; render(); $('person').value = p.name; render(); };
+      show('امروز و معوق', 'today'); show('آینده', 'future'); show('انجام‌شده', 'done');
     });
     return;
   }
@@ -116,6 +137,32 @@ function render() {
     }
   });
 }
+
+function renderForm() {
+  const box = $('people');
+  const checked = [...box.querySelectorAll(':checked')].map(i => i.value);
+  box.replaceChildren();
+  data.assignees.forEach(name => {
+    const label = el('label', '', box), c = el('input', '', label);
+    c.type = 'checkbox'; c.value = name;
+    c.checked = checked.includes(name) || data.assignees.length === 1;
+    label.append(' ' + name);
+  });
+  if (!$('f-date').value) $('f-date').value = data.todayDate;
+}
+
+$('f-save').onclick = async () => {
+  const v = id => $('f-' + id).value;
+  key = key || newKey();
+  const task = { key, title: v('title'), category: v('category'), date: v('date'), time: v('time'),
+    freq: v('freq'), note: v('note'), people: [...$('people').querySelectorAll(':checked')].map(i => i.value) };
+  if (await call({ action: 'add', task })) {
+    key = ''; ['title', 'time', 'note'].forEach(i => $('f-' + i).value = '');
+    $('msg').textContent = 'وظیفه ثبت شد.';
+  }
+};
+['title','category','date','time','freq','note'].forEach(i => $('f-' + i).addEventListener('input', () => key = ''));
+$('people').addEventListener('change', () => key = '');
 </script>
 </body>
 </html>
