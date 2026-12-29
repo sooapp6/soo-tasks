@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وظایف تیم سو</title>
+<script src="https://accounts.google.com/gsi/client" async onload="start()"></script>
+<style>
+@font-face{font-family:IRANSans;src:url('IRANSANS-EDIT.TTF') format('truetype');font-weight:400}
+@font-face{font-family:IRANSans;src:url('IRANSANSBOLD-EDIT.TTF') format('truetype');font-weight:700}
+*{box-sizing:border-box}body{margin:0;font:14px/1.9 IRANSans,Tahoma,sans-serif;background:#eef3f2;color:#15302e}
+header{background:#0f4c47;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+main{max-width:1040px;margin:auto;padding:12px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:1px solid #0f4c47;border-radius:6px;padding:3px 11px;background:#fff;color:#0f4c47;cursor:pointer}
+button.on,button.pri{background:#0f4c47;color:#fff}button.dng{border-color:#b91c1c;color:#b91c1c}header button{border-color:#fff}button.sm{padding:0 8px;font-size:12px}
+select,input:not([type=checkbox]),textarea{width:100%;padding:5px 8px;border:1px solid #9bb5b2;border-radius:6px;background:#fff}
+#stats{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}#stats div{background:#fff;border-radius:8px;padding:4px 10px;flex:1;min-width:96px;text-align:center;font-size:12px}
+#stats b{display:block;font-size:20px}
+nav,.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}.bar select,.bar input{width:auto}
+#tools input{flex:1;min-width:150px}#bulk{background:#fff3cd;border-radius:8px;padding:6px 12px}
+#login{max-width:340px;margin:30px auto;background:#fff;border-radius:10px;padding:18px;display:grid;gap:10px}
+article{background:#fff;padding:10px 14px;margin-bottom:8px;border-radius:8px;border-inline-start:5px solid #7fa8a3;cursor:pointer}
+article.late{border-color:#c2410c}article.pr0{border-color:#b91c1c}article.pr1{border-color:#d97706}
+article.done .t,article.trash .t{text-decoration:line-through;color:#56706d}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.t{font-weight:700;flex:1}
+.badge{font-size:11px;padding:0 8px;border-radius:10px;background:#d7e8e5}.badge.r{background:#fecaca}.badge.o{background:#fed7aa}
+small{color:#56706d;display:block}.acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+progress{width:100%;height:7px;accent-color:#0f4c47}.hist{font-size:12px;color:#56706d}.cm{display:flex;gap:6px;margin-top:4px}
+h4{margin:14px 0 6px}table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:12px;font-size:13px}
+td,th{border:1px solid #cddbd9;padding:5px;text-align:center}tr.row{cursor:pointer}tr.row:hover{background:#eef3f2}
+.bars div{display:flex;gap:8px;align-items:center}.bars i{display:block;height:12px;background:#0f4c47;border-radius:3px}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#cal>b{text-align:center;background:#0f4c47;color:#fff;border-radius:4px}#cal>b.fri{background:#b91c1c}
+.day{background:#fff;border:1px solid #cddbd9;border-radius:6px;min-height:92px;padding:3px;cursor:pointer;overflow:hidden;position:relative}.day.tall{min-height:200px}
+.day.today{border:2px solid #0f4c47}.day.sel{background:#dcebe8}.day>span{font-weight:700;font-size:12px}.day.fri>span:first-child{color:#b91c1c}
+.plus{position:absolute;inset-inline-start:2px;top:2px;border-radius:50%;width:20px;height:20px;padding:0;line-height:18px;display:none}.day:hover .plus{display:block}
+.chip{display:block;font-size:11px;line-height:1.5;margin-top:2px;padding:0 4px;border-radius:3px;background:#d7e8e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{background:var(--bg,#d7e8e5);border-inline-start:4px solid var(--c,#7fa8a3)}
+.chip.late{outline:1.5px solid #c2410c;outline-offset:-1.5px}.chip.late::before{content:'⚠ '}.chip.d{opacity:.5;text-decoration:line-through}.chip.p0{font-weight:700}.cnt{display:none}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+@media(max-width:640px){.chip{display:none}.cnt{display:inline;font-size:11px}.day,.day.tall{min-height:52px}.plus{display:none!important}}
+dialog{border:0;border-radius:10px;width:min(600px,95vw);padding:16px;max-height:92vh}dialog::backdrop{background:#0008}
+.f{display:grid;gap:8px}.f label{display:block}#f-people{display:flex;flex-wrap:wrap;gap:10px}#f-people label{display:flex;gap:4px}
+.step{display:flex;gap:6px;align-items:center;margin-bottom:4px}.step input[type=checkbox]{flex:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:#eef3f2;border:1px solid #cddbd9;border-radius:16px;padding:0 10px;font-size:13px}
+.vt{display:flex;gap:10px;align-items:center}.vt h3{margin:0;flex:1}.pct{font-size:12px;color:#56706d}
+.note{background:#fff8d6;border-radius:8px;padding:10px;margin-bottom:8px;white-space:pre-wrap}
+#toast{position:fixed;bottom:16px;inset-inline:0;margin:auto;width:max-content;max-width:92vw;background:#15302e;color:#fff;padding:8px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;z-index:9}
+#toast button{background:none;color:#fff;border-color:#fff}
+#msg,#dmsg{color:#9a3412}#msg.ok{color:#56706d}[hidden]{display:none!important}
+.chat{display:grid;grid-template-columns:220px 1fr;gap:8px}.convs{display:flex;flex-direction:column;gap:4px;max-height:65vh;overflow:auto}.convs button{text-align:start}
+.msgs{background:#fff;border-radius:8px;padding:10px;height:50vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.msg{background:#eef3f2;border-radius:10px;padding:4px 10px;max-width:80%;align-self:flex-end;white-space:pre-wrap;overflow-wrap:anywhere}.msg.me{align-self:flex-start;background:#d7e8e5}
+article.done{opacity:.6}
+@media(max-width:640px){.chat{grid-template-columns:1fr}.convs{max-height:150px}}
+header{position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+main{max-width:1280px}
+#app{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:start}
+#side{position:sticky;top:64px;background:#fff;border-radius:12px;padding:8px}
+#nav{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:2px;margin:0}
+#nav button{border:0;text-align:start;padding:6px 10px;border-radius:8px}#nav button:hover{background:#eef3f2}#nav button.on{background:#0f4c47;color:#fff}
+#nav small{margin:8px 10px 0;font-size:11px}
+#stats{margin-top:0}#stats div{min-width:80px;padding:2px 8px}#stats b{font-size:16px}
+.seg{display:flex;gap:0}.seg button{border-radius:0}.seg button:first-child{border-radius:0 8px 8px 0}.seg button:last-child{border-radius:8px 0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.legend button{display:flex;gap:6px;align-items:center;border-color:#cddbd9;border-radius:16px;font-size:12px}.legend button.on{background:var(--bg);color:#15302e;border-color:var(--c);font-weight:700}
+.day{min-height:104px}.day.tall{min-height:320px}.dots{display:none}
+body.big{font-size:16px}body.big .chip{font-size:13px}body.nostats #stats{display:none}
+@media(max-width:800px){#app{display:block}#side{position:static;margin-bottom:8px;overflow-x:auto}#nav{flex-direction:row}#nav button{white-space:nowrap}#nav small{display:none}}
+@media(max-width:640px){.day,.day.tall{min-height:52px}.dots{display:flex;flex-wrap:wrap;gap:2px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}}
+</style>
+</head>
+<body>
+<header><strong>وظایف تیم سو</strong>
+  <span><span id="who"></span> <button class="pri" id="add" hidden title="میان‌بر: N">+ وظیفه جدید</button> <button id="ntf" hidden>🔔 فعال‌کردن اعلان</button> <button id="pwb" hidden>⚙ تنظیمات</button> <button id="out" hidden>خروج</button></span></header>
+<main>
+<div id="login">
+  <strong>ورود به سامانه</strong>
+  <input id="lg-user" placeholder="نام کاربری (ایمیل یا کد همکار)" dir="ltr" autocomplete="username">
+  <input id="lg-pass" type="password" placeholder="رمز عبور" dir="ltr" autocomplete="current-password">
+  <button class="pri" id="lg-go">ورود</button>
+  <small>یا با حساب Google:</small><div id="gbtn"></div>
+</div>
+<div id="msg" role="status"></div>
+<div id="app" hidden>
+  <aside id="side"><nav id="nav"></nav></aside>
+  <section>
+  <div id="stats"></div>
+  <div class="bar" id="tools">
+    <input id="quick" placeholder="افزودن سریع برای امروز: عنوان را بنویسید و Enter بزنید">
+    <input id="q" placeholder="جست‌وجو (میان‌بر: /)">
+    <button id="mine">فقط من</button><button id="selmode">انتخاب چندتایی</button>
+  </div>
+  <div id="bulk" class="bar" hidden></div><div class="bar" id="bar"></div><div id="list"></div>
+  </section>
+</div>
+</main>
+<div id="toast" hidden></div>
+
+<dialog id="view"><div class="f" id="view-body"></div></dialog>
+
+<dialog id="dlg"><div class="f">
+  <strong id="d-title"></strong>
+  <label>عنوان<input id="f-title"></label>
+  <div id="f-who"><div>مسئول</div><div id="f-people"></div><select id="f-owner"></select></div>
+  <div class="bar"><label>دسته‌بندی<input id="f-category" list="cats"></label><label>اولویت<select id="f-pr"><option value="">عادی</option><option>مهم</option><option>فوری</option></select></label></div>
+  <datalist id="cats"></datalist>
+  <label id="f-datebox">تاریخ<div class="bar"><input id="f-date" dir="ltr" style="width:140px"><select id="f-pick"></select></div></label>
+  <label>ساعت (چند نوبت: 09:00, 14:00)<input id="f-time" dir="ltr" placeholder="14:00"></label>
+  <div class="bar"><label id="f-freqbox">تکرار<select id="f-freq"><option value="">یک‌بار</option><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select></label>
+    <label id="f-endbox">پایان تکرار (اختیاری)<input id="f-end" dir="ltr" placeholder="1405/12/29"></label></div>
+  <label>توضیحات<textarea id="f-note" rows="3"></textarea></label>
+  <div><div>مراحل (چک‌لیست)</div><div id="f-steps"></div>
+    <div class="step"><input id="f-newstep" placeholder="مرحله‌ی جدید… (Enter)"><button type="button" id="f-addstep">+</button></div></div>
+  <div id="f-optbox"><label id="f-privbox"><input type="checkbox" id="f-private"> 🔒 فقط خودم ببینم (مدیر نمی‌بیند)</label><label><input type="checkbox" id="f-each"> هر مسئول جداگانه تأیید کند (برای چند مسئول)</label><label><input type="checkbox" id="f-approve"> بعد از انجام، مدیر باید تأیید کند</label></div>
+  <div id="dmsg"></div>
+  <div class="acts"><button class="pri" id="f-save">ذخیره</button><button id="f-cancel">انصراف</button></div>
+</div></dialog>
+
+<dialog id="fin"><div class="f">
+  <strong id="fin-title"></strong>
+  <label>چه کاری انجام شد؟ (اختیاری)<textarea id="fin-note" rows="3" placeholder="مثلاً: ادمینی کانال ایتا انجام شد؛ فایل در تلگرام ارسال شد"></textarea></label>
+  <label>لینک (اختیاری)<input id="fin-link" dir="ltr" placeholder="https://"></label>
+  <label>فایل (اختیاری، حداکثر ۵ مگابایت)<input id="fin-file" type="file"></label>
+  <div id="fin-msg" style="color:#9a3412"></div>
+  <div class="acts"><button class="pri" id="fin-save">ثبت انجام</button><button id="fin-cancel">انصراف</button></div>
+</div></dialog>
+
+<dialog id="scope"><div class="f"><strong id="sc-title"></strong><div id="sc-body" class="acts"></div><button id="sc-cancel">انصراف</button></div></dialog>
+
+<dialog id="pw"><div class="f">
+  <strong>تنظیمات من</strong>
+  <h4>نمایش (روی همین دستگاه)</h4>
+  <label>صفحه‌ی اول<select id="s-start"><option value="future">تقویم</option><option value="mine">وظایف من</option><option value="today">امروز و معوق</option><option value="chat">گفتگو</option></select></label>
+  <label>نمای تقویم<select id="s-view"><option value="month">ماه</option><option value="week">هفته</option><option value="list">فهرست</option></select></label>
+  <label><input type="checkbox" id="s-big"> نوشته‌ی درشت‌تر</label>
+  <label><input type="checkbox" id="s-stats"> نمایش آمار بالای صفحه</label>
+  <label><input type="checkbox" id="s-notify"> اعلان کروم</label>
+  <h4>نام من</h4>
+  <input id="nm-new" placeholder="نامی که بقیه می‌بینند" maxlength="40">
+  <button id="nm-save">تغییر نام</button>
+  <h4>نام کاربری (برای ورود)</h4>
+  <input id="un-new" placeholder="نام کاربری جدید (انگلیسی)" dir="ltr" autocomplete="username">
+  <input id="un-pass" type="password" placeholder="رمز فعلی" dir="ltr" autocomplete="current-password">
+  <button id="un-save">تغییر نام کاربری</button>
+  <h4>رمز عبور</h4>
+  <input id="pw-old" type="password" placeholder="رمز فعلی (اگر ندارید خالی بگذارید)" dir="ltr" autocomplete="current-password">
+  <input id="pw-new" type="password" placeholder="رمز جدید (حداقل ۸ نویسه)" dir="ltr" autocomplete="new-password">
+  <div id="pmsg" style="color:#9a3412"></div>
+  <div class="acts"><button class="pri" id="pw-save">تغییر رمز</button><button id="pw-cancel">بستن</button></div>
+</div></dialog>
+<script>
+// این دو مقدار را تنظیم کنید
+const CLIENT_ID = '597457667169-d4cp6q9coa0aa65hvkbv71s13d2f6j77.apps.googleusercontent.com';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwn4m-hbl3pGo-3g8zqIdQIamFZ5IRUyuKu4OIRLUZsmo7wCIlvrZ53lIs2bLlswhwIZA/exec';
+
+const $ = id => document.getElementById(id);
+const DAYS = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
+const MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+let legendOpen = false, only = '', token = '', data, tab = 'future', view = 'month', range = 7, period = 7, person = '', cat = '', picked = '', ym = null, wk = 0;
+const EXPECT = '8';
+let schedMode = 'list', schedPerson = '', schedDay = '', schedRange = 7;
+let busy = false, mode = null, key = '', shown = 40, toastTimer, selecting = false, viewId = '', noteEditing = '';
+const sel = new Set();
+const fa = n => Number(n).toLocaleString('fa').replace(/٬/g, ''), p2 = n => String(n).padStart(2, '0');
+const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const store = v => { try { if (v === undefined) return localStorage.getItem('soo') || ''; v ? localStorage.setItem('soo', v) : localStorage.removeItem('soo'); } catch (e) {} return ''; };
+
+function h(tag, text, parent, cls) {          // همه متن‌ها با textContent درج می‌شوند
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  if (parent) parent.append(e);
+  return e;
+}
+
+/* ---------- رنگ هر وظیفه: عنوان‌های یکسان هم‌رنگ؛ به ترتیب ساخته‌شدن ---------- */
+const PALETTE = [['#15803d', '#dcfce7'], ['#dc2626', '#fee2e2'], ['#2563eb', '#dbeafe'], ['#9333ea', '#f3e8ff'],
+  ['#d97706', '#fef3c7'], ['#0891b2', '#cffafe'], ['#db2777', '#fce7f3'], ['#4d7c0f', '#ecfccb']];
+let colors = new Map();
+function buildColors() {
+  const first = new Map();
+  all().forEach(t => { const k = t.title.trim(), id = String(t.id); if (!first.has(k) || id < first.get(k)) first.set(k, id); });
+  colors = new Map([...first].sort((a, b) => a[1].localeCompare(b[1])).map(([k], i) => [k, PALETTE[i % PALETTE.length]]));
+}
+function paint(el, t) {
+  const c = colors.get(t.title.trim()) || PALETTE[0];
+  el.style.setProperty('--c', c[0]); el.style.setProperty('--bg', c[1]);
+}
+
+/* ---------- تنظیمات هر کاربر ---------- */
+const PREFS = { start: 'future', view: 'month', big: false, stats: true, notify: true };
+const prefKey = () => 'soo-prefs|' + (data ? data.user.name : '');
+function prefs() { try { return Object.assign({}, PREFS, JSON.parse(localStorage.getItem(prefKey()) || '{}')); } catch (e) { return Object.assign({}, PREFS); } }
+function savePref(k, v) { try { localStorage.setItem(prefKey(), JSON.stringify(Object.assign(prefs(), { [k]: v }))); } catch (e) {} }
+let prefsFor = '';
+function addDays(date, n) {
+  let [y, m, d] = date.split('/').map(Number); d += n;
+  while (d < 1) { if (--m < 1) { m = 12; y--; } d += monthInfo(y, m).len; }
+  while (d > monthInfo(y, m).len) { d -= monthInfo(y, m).len; if (++m > 12) { m = 1; y++; } }
+  return y + '/' + p2(m) + '/' + p2(d);
+}
+
+/* ---------- تاریخ شمسی ---------- */
+function toG(jy, jm, jd) {
+  jy += 1595;
+  let days = -355668 + 365 * jy + Math.floor(jy / 33) * 8 + Math.floor(((jy % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186);
+  let gy = 400 * Math.floor(days / 146097); days %= 146097;
+  if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; }
+  gy += 4 * Math.floor(days / 1461); days %= 1461;
+  if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+  let gd = days + 1, gm = 0;
+  const m = [0, 31, (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  while (gd > m[gm + 1] && gm < 11) { gd -= m[gm + 1]; gm++; }
+  return [gy, gm + 1, gd];
+}
+const utc = s => { const g = toG(...s.split('/').map(Number)); return Date.UTC(g[0], g[1] - 1, g[2]); };
+const dayDiff = (a, b) => Math.round((utc(a) - utc(b)) / 864e5);
+function monthInfo(y, m) {
+  const first = utc(y + '/' + m + '/1'), next = m === 12 ? utc((y + 1) + '/1/1') : utc(y + '/' + (m + 1) + '/1');
+  return { len: Math.round((next - first) / 864e5), offset: (new Date(first).getUTCDay() + 1) % 7 };
+}
+
+/* ---------- ارتباط با سرور ---------- */
+function start() {
+  google.accounts.id.initialize({ client_id: CLIENT_ID, auto_select: true,
+    callback: r => { token = r.credential; call({ action: 'load' }); } });
+  google.accounts.id.renderButton($('gbtn'), { theme: 'outline', size: 'large' });
+  if (!token) google.accounts.id.prompt();
+}
+
+function fail(text) { $('msg').className = ''; $('msg').textContent = $('dmsg').textContent = text; }
+
+async function call(body, quiet) {
+  if (busy) return false;
+  busy = true;
+  if (!quiet) { $('msg').className = 'ok'; $('msg').textContent = 'لطفاً صبر کنید…'; }
+  $('dmsg').textContent = '';
+  let out;
+  try {
+    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ token }, body)) });
+    out = await res.json();
+  } catch (e) { busy = false; fail('ارتباط با سرور برقرار نشد. اینترنت یا آدرس سرویس را بررسی کنید.'); return false; }
+  busy = false;
+  if (!out.ok) {
+    if (out.auth) { token = ''; store(null); data = null; $('app').hidden = true; $('login').hidden = false; $('out').hidden = $('add').hidden = $('pwb').hidden = $('ntf').hidden = true; chat = null; seenLog = null; $('who').textContent = ''; }
+    fail(out.error === 'درخواست نامعتبر است.' ? 'سرور (Apps Script) نسخه‌ی قدیمی دارد. در Apps Script: Deploy ← Manage deployments ← مداد ← Version: New version ← Deploy. کد جدید فقط بعد از این مرحله اجرا می‌شود.' : out.error);
+    return false;
+  }
+  data = out.data;
+  for (const k of ['series', 'log', 'notes', 'trash', 'week']) data[k] = data[k] || [];
+  data.now = data.now || '';
+  if (data.session) { token = data.session; store(token); }
+  $('msg').textContent = '';
+  try { render(); }
+  catch (e) { console.error(e); fail('خطای نمایش: ' + e.message + ' — اگر Code.gs و TaskEngine.gs را به‌روز نکرده‌اید، ابتدا آن‌ها را به‌روز و دوباره Deploy کنید.'); }
+  return true;
+}
+
+function toast(text, undoBody) {
+  const t = $('toast'); t.replaceChildren(); t.hidden = false;
+  h('span', text, t);
+  if (undoBody) h('button', 'بازگردانی', t).onclick = () => { t.hidden = true; call(undoBody); };
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 8000);
+}
+async function act(body, text, undoBody) { const ok = await call(body); if (ok && text) toast(text, undoBody); return ok; }
+
+/* ---------- ابزارها ---------- */
+const owners = t => String(t.owner || '').split('،').map(x => x.trim()).filter(Boolean);
+const has = (t, name) => owners(t).includes(name);
+const meta = t => { const m = String(t.note || '').match(/^!(فوری|مهم)\n?/); return { pr: m ? m[1] : '', body: m ? t.note.slice(m[0].length) : t.note || '' }; };
+const noteOf = (pr, body) => (pr ? '!' + pr + '\n' : '') + body;
+const rank = t => ({ 'فوری': 0, 'مهم': 1 })[meta(t).pr] ?? 2;
+const hm = t => {
+  const m = String(t.time || '').match(/^(\d{1,2}):(\d\d)(?::\d\d)?\s*(AM|PM)?/i);
+  if (!m) return '23:59';
+  let hh = +m[1]; if (m[3]) hh = hh % 12 + (/pm/i.test(m[3]) ? 12 : 0);
+  return p2(hh) + ':' + m[2];
+};
+const mins = s => +s.slice(0, 2) * 60 + +s.slice(3, 5);
+const onTime = t => t.completed.slice(0, 16) <= t.date + ' ' + hm(t);
+const byDate = (a, b) => a.date.localeCompare(b.date) || rank(a) - rank(b) || hm(a).localeCompare(hm(b));
+const dayName = d => DAYS[d.weekday] + ' ' + d.jalali;
+const steps = body => String(body || '').split('\n').map(l => { const m = l.match(/^\[( |x)\] ?(.*)$/i); return m ? { done: m[1].toLowerCase() === 'x', text: m[2] } : { text: l }; });
+const fieldsOf = t => ({ title: t.title, category: t.category, owner: t.owner, date: t.date, time: t.time, note: t.note });
+const stepInfo = t => { const c = steps(meta(t).body).filter(l => l.done !== undefined); return { n: c.length, done: c.filter(l => l.done).length, pct: c.length ? Math.round(100 * c.filter(l => l.done).length / c.length) : -1 }; };
+
+function rel(t) {
+  if (t.st !== 'p') return '';
+  const dd = dayDiff(t.date, data.todayDate);
+  if (dd < 0) return fa(-dd) + ' روز تأخیر';
+  if (dd > 0) return dd === 1 ? 'فردا' : fa(dd) + ' روز دیگر';
+  if (!t.time || !data.now) return 'امروز';
+  const diff = mins(hm(t)) - mins(data.now), n = Math.abs(diff);
+  return (n >= 60 ? fa(Math.floor(n / 60)) + ' ساعت' : fa(n) + ' دقیقه') + (diff >= 0 ? ' مانده' : ' تأخیر');
+}
+
+function gcal(t) {
+  const g = toG(...t.date.split('/').map(Number)), tm = t.time ? hm(t) : '09:00';
+  const st = new Date(Date.UTC(g[0], g[1] - 1, g[2], +tm.slice(0, 2), +tm.slice(3))), en = new Date(st.getTime() + 36e5);
+  const f = d => d.toISOString().replace(/[-:]/g, '').slice(0, 15);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Tehran&text=' + encodeURIComponent(t.title) +
+    '&dates=' + f(st) + '/' + f(en) + '&details=' + encodeURIComponent(meta(t).body + '\n' + t.owner);
+}
+
+const all = () => [].concat(data.today.map(t => ({ ...t, st: 'p' })), data.future.map(t => ({ ...t, st: 'p' })), data.done.map(t => ({ ...t, st: 'd' })), data.trash.map(t => ({ ...t, st: 't' })));
+const findItem = id => all().find(t => t.id === id);
+const items = () => {
+  const q = $('q').value.trim();
+  return all().filter(t => t.st !== 't' && (!person || has(t, person)) && (!cat || t.category === cat) &&
+    (!q || [t.title, t.note, t.category, t.owner].some(x => String(x).includes(q))));
+};
+
+/* ---------- مراحل (چک‌لیست) با تکمیل خودکار ---------- */
+async function toggleStep(t, i, on) {
+  const m = meta(t), lines = steps(m.body);
+  const body = lines.map((x, j) => x.done === undefined ? x.text : '[' + ((j === i ? on : x.done) ? 'x' : ' ') + '] ' + x.text).join('\n');
+  const ok = await call({ action: 'steps', id: t.id, note: noteOf(m.pr, body) }, true);
+  const chk = steps(body).filter(x => x.done !== undefined);
+  if (ok && on && t.st === 'p' && chk.length && chk.every(x => x.done)) {
+    finish(t);
+  }
+  return ok;
+}
+
+/* ---------- تأیید هر نفر و تأیید مدیر ---------- */
+function waitText(t) {
+  const c = t.confirms || [];
+  if (t.st !== 'p' || !c.length) return '';
+  const people = owners(t), got = people.filter(p => c.some(x => x.name === p)).length;
+  return t.opt.each && got < people.length ? fa(got) + ' از ' + fa(people.length) + ' تأیید کرده‌اند' : 'منتظر تأیید مدیر';
+}
+
+/* ---------- ثبت انجام همراه گزارش ---------- */
+let finTask = null;
+function finish(t) {
+  finTask = t; $('fin-title').textContent = 'ثبت انجام: ' + t.title;
+  $('fin-note').value = $('fin-link').value = $('fin-file').value = ''; $('fin-msg').textContent = '';
+  $('fin').showModal();
+}
+const readFile = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res({ name: f.name, type: f.type, data: r.result.split(',')[1] }); r.onerror = rej; r.readAsDataURL(f); });
+$('fin-cancel').onclick = () => $('fin').close();
+$('fin-save').onclick = async () => {
+  const f = $('fin-file').files[0];
+  if (f && f.size > 5 * 1024 * 1024) return $('fin-msg').textContent = 'حجم فایل بیشتر از ۵ مگابایت است.';
+  $('fin-save').disabled = true; $('fin-msg').textContent = 'در حال ثبت…';
+  const report = { note: $('fin-note').value, link: $('fin-link').value, file: f ? await readFile(f) : null };
+  const ok = await call({ action: 'complete', id: finTask.id, report });
+  $('fin-save').disabled = false;
+  const now = ok && findItem(finTask.id);
+  if (ok) { $('fin').close(); if (now && now.st === 'p') toast(waitText(now) || 'ثبت شد'); else toast('انجام شد', { action: 'undo', id: finTask.id }); } else $('fin-msg').textContent = $('msg').textContent;
+};
+
+/* ---------- ویرایش و حذف: فقط همین روز یا کل سری ---------- */
+function askScope(kind, t) {
+  const sr = data.series.find(s => t.id.startsWith(s.id + '|'));
+  if (!sr || sr.locked) return Promise.resolve({ scope: 'one' });
+  return new Promise(res => {
+    const b = $('sc-body'); b.replaceChildren();
+    $('sc-title').textContent = (kind === 'edit' ? 'ویرایش' : 'حذف') + ' «' + t.title + '»: این وظیفه تکرارشونده است. برای کدام نوبت‌ها؟';
+    const done = v => { $('scope').close(); res(v ? { scope: v, sr } : null); };
+    h('button', 'فقط همین روز (' + t.date + ')', b).onclick = () => done('one');
+    if (kind === 'delete') h('button', 'این روز و روزهای بعد', b, 'dng').onclick = () => done('from');
+    h('button', kind === 'edit' ? 'کل سری (همه‌ی نوبت‌های باز)' : 'کل سری (همه‌ی نوبت‌ها)', b, kind === 'delete' ? 'dng' : '').onclick = () => done('all');
+    $('sc-cancel').onclick = () => done(null);
+    $('scope').showModal();
+  });
+}
+async function editTask(t) {
+  const r = await askScope('edit', t);
+  if (r) { $('view').close(); openForm(r.scope === 'all' ? { series: r.sr } : { t }); }
+}
+async function deleteTask(t) {
+  const r = await askScope('delete', t);
+  if (!r) return;
+  if (r.scope === 'one') return act({ action: 'delete', id: t.id }, 'لغو شد', { action: 'undo', id: t.id });
+  act({ action: 'seriesDelete', sid: r.sr.id, scope: r.scope, from: t.date }, r.scope === 'all' ? 'کل سری حذف شد' : 'این روز و روزهای بعد حذف شد');
+}
+
+/* ---------- کارت وظیفه ---------- */
+function card(t, list) {
+  const m = meta(t), si = stepInfo(t);
+  const a = h('article', '', list, (t.st === 'd' ? 'done ' : t.st === 't' ? 'trash ' : '') + (t.late ? 'late ' : '') + (m.pr === 'فوری' ? 'pr0' : m.pr === 'مهم' ? 'pr1' : ''));
+  const top = h('div', '', a, 'top');
+  if (selecting) {
+    const s = h('input', '', top); s.type = 'checkbox'; s.checked = sel.has(t.id);
+    s.onclick = e => e.stopPropagation();
+    s.onchange = () => { s.checked ? sel.add(t.id) : sel.delete(t.id); bulkBar(); };
+  } else if (t.st !== 't') {
+    const c = h('input', '', top); c.type = 'checkbox'; c.checked = t.st === 'd'; c.title = c.checked ? 'برگرداندن انجام' : 'ثبت انجام';
+    c.onclick = e => e.stopPropagation();
+    c.onchange = () => { if (c.checked) { c.checked = false; finish(t); } else act({ action: 'undo', id: t.id }, 'برگردانده شد'); };
+  }
+  paint(h('span', '', top, 'dot'), t);
+  h('span', t.title, top, 't');
+  if (m.pr) h('span', m.pr, top, 'badge ' + (m.pr === 'فوری' ? 'r' : 'o'));
+  if (si.n) h('span', fa(si.pct) + '٪', top, 'badge');
+  if (t.opt && t.opt.private) h('span', '🔒 خصوصی', top, 'badge');
+  const wait = waitText(t);
+  if (wait) h('span', wait, top, 'badge o');
+  const r = rel(t);
+  if (r) h('span', r, top, 'badge' + (t.late ? ' r' : ''));
+  h('small', [t.owner, t.category, t.date, t.time, t.completed && 'تکمیل: ' + t.completed, t.report && '📝 ' + t.report.slice(0, 80)].filter(Boolean).join(' | '), a);
+  if (si.n) { const p = h('progress', '', a); p.max = si.n; p.value = si.done; }
+  if (t.st === 't') h('button', 'بازگردانی', h('div', '', a, 'acts'), 'sm').onclick = e => { e.stopPropagation(); act({ action: 'undo', id: t.id }, 'بازگردانده شد'); };
+  a.__id = t.id;
+  a.onclick = e => { if (!e.target.closest('button,input,a')) openView(t.id); };
+}
+
+function cards(list, arr, empty) {
+  arr.forEach(t => card(t, list));
+  if (!arr.length && empty) h('p', empty, list);
+}
+
+/* ---------- پنجره‌ی جزئیات (مثل میزیتو) ---------- */
+function openView(id) { viewId = id; fillView(); $('view').showModal(); }
+
+function fillView() {
+  const t = findItem(viewId), box = $('view-body');
+  if (!t) { if ($('view').open) $('view').close(); return; }
+  box.replaceChildren();
+  const m = meta(t), lines = steps(m.body), si = stepInfo(t);
+  const head = h('div', '', box, 'vt');
+  if (t.st !== 't') {
+    const c = h('input', '', head); c.type = 'checkbox'; c.checked = t.st === 'd';
+    c.onchange = () => { if (c.checked) { c.checked = false; finish(t); } else act({ action: 'undo', id: t.id }, 'برگردانده شد'); };
+  }
+  h('h3', t.title, head);
+  h('button', '✕', head, 'sm').onclick = () => $('view').close();
+  const chips = h('div', '', box, 'chips');
+  [t.owner, t.date + (t.time ? ' — ' + t.time : ''), rel(t), t.category, t.locked && '🔒 تعیین‌شده توسط بالادست', m.pr && 'اولویت: ' + m.pr, t.st === 'd' ? 'تکمیل: ' + t.completed : t.st === 't' ? 'لغوشده' : ''].filter(Boolean).forEach(x => h('span', x, chips));
+  const sr = data.series.find(s => t.id.startsWith(s.id + '|'));
+  if (sr) {
+    const r = h('div', '', box, 'bar');
+    h('small', 'نوبتی از یک سری تکرارشونده: ' + (sr.freq === 'هفتگی' ? 'هر هفته' : sr.freq === 'ماهانه' ? 'هر ماه' : 'هر روز') + (sr.active ? '' : ' (متوقف)'), r);
+    if (sr.active) h('button', 'لغو تکرار', r, 'sm dng').onclick = () => act({ action: 'pause', sid: sr.id, active: false }, 'سری متوقف شد');
+  }
+  const desc = lines.filter(l => l.done === undefined).map(l => l.text).join('\n').trim();
+  if (desc) h('div', desc, box, 'note');
+  if (si.n) {
+    h('div', 'درصد پیشرفت: ' + fa(si.pct) + '٪ (' + fa(si.done) + ' از ' + fa(si.n) + ' مرحله)', box, 'pct');
+    const p = h('progress', '', box); p.max = si.n; p.value = si.done;
+    lines.forEach((l, i) => {
+      if (l.done === undefined) return;
+      const row = h('label', '', box, 'step'), c = h('input', '', row);
+      c.type = 'checkbox'; c.checked = l.done; c.disabled = t.st !== 'p';
+      row.append(' ' + l.text);
+      c.onchange = () => toggleStep(t, i, c.checked);
+    });
+  }
+  if (t.st === 'd' && (t.report || t.files || t.by)) {
+    h('h4', 'گزارش انجام' + (t.by ? ' — ' + t.by : ''), box);
+    if (t.report) h('div', t.report, box, 'note');
+    String(t.files || '').split('\n').filter(u => /^https?:\/\//i.test(u)).forEach(u => { const a = h('a', '📎 ' + u.slice(0, 60), h('div', '', box)); a.href = u; a.target = '_blank'; a.rel = 'noopener'; });
+  }
+  if (t.st === 'p' && (t.confirms || []).length) {
+    h('h4', waitText(t), box);
+    t.confirms.forEach(c => {
+      h('div', c.name + (c.note ? ': ' + c.note : '') + ' ✓', box, 'note');
+      String(c.files || '').split('\n').filter(u => /^https?:\/\//i.test(u)).forEach(u => { const a = h('a', '📎 ' + u.slice(0, 60), h('div', '', box)); a.href = u; a.target = '_blank'; a.rel = 'noopener'; });
+    });
+    if (data.user.role !== 'کارشناس') {
+      const bar = h('div', '', box, 'acts');
+      if (!has(t, data.user.name)) h('button', 'تأیید و بستن', bar, 'pri').onclick = () => act({ action: 'complete', id: t.id }, 'تأیید شد', { action: 'undo', id: t.id });
+      h('button', 'برگشت برای اصلاح', bar, 'dng').onclick = () => { const reason = prompt('دلیل برگشت:'); if (reason !== null) act({ action: 'sendBack', id: t.id, reason }, 'برگشت داده شد'); };
+    }
+  }
+  h('h4', 'تاریخچه و نظرها', box);
+  const hist = data.log.filter(l => l.id === t.id).slice(0, 10);
+  if (!hist.length) h('div', 'هنوز موردی ثبت نشده.', box, 'hist');
+  hist.forEach(l => h('div', l.time.slice(5, 16) + ' — ' + l.user + ': ' + l.action + (l.detail ? ' (' + l.detail + ')' : ''), box, 'hist'));
+  const cm = h('div', '', box, 'cm'), inp = h('input', '', cm); inp.placeholder = 'گزارش یا نظر شما…';
+  h('button', 'ثبت', cm).onclick = () => inp.value.trim() && call({ action: 'comment', id: t.id, text: inp.value });
+  if (t.opt && t.opt.creator === data.user.name && (t.opt.private || owners(t).every(p => p === data.user.name))) {
+    const v = h('div', '', box, 'bar');
+    h('small', t.opt.private ? '🔒 فقط شما این وظیفه را می‌بینید.' : 'مدیر شما این وظیفه را می‌بیند.', v);
+    h('button', t.opt.private ? 'نشان دادن به مدیر' : 'خصوصی کردن', v, 'sm').onclick = () => act({ action: 'visibility', id: t.id, private: !t.opt.private }, t.opt.private ? 'حالا مدیر می‌بیند' : 'خصوصی شد');
+  }
+  const acts = h('div', '', box, 'acts');
+  if (t.locked && t.st === 'p') h('small', '🔒 این وظیفه را مسئول بالاتر تعیین کرده؛ فقط او ویرایش یا حذفش می‌کند. شما می‌توانید مراحل را تیک بزنید و انجامش دهید.', box);
+  if (t.st === 'p' && !t.locked) {
+    h('button', 'ویرایش', acts).onclick = () => editTask(t);
+    h('button', 'فردا', acts).onclick = () => act({ action: 'postpone', ids: [t.id], date: data.calendar[1].jalali }, 'به فردا منتقل شد');
+    h('button', '+۷ روز', acts).onclick = () => act({ action: 'postpone', ids: [t.id], date: data.calendar[7].jalali }, 'یک هفته به تعویق افتاد');
+    h('button', 'حذف', acts, 'dng').onclick = () => deleteTask(t);
+  }
+  if (t.st === 't') h('button', 'بازگردانی', acts).onclick = () => act({ action: 'undo', id: t.id }, 'بازگردانده شد');
+  h('button', 'کپی', acts).onclick = () => { $('view').close(); openForm({ dup: t }); };
+  const g = h('a', 'تقویم گوگل', acts); g.href = gcal(t); g.target = '_blank'; g.rel = 'noopener';
+}
+
+/* ---------- صفحه‌ها ---------- */
+function pick(parent, options, value, set) {
+  const s = h('select', '', parent);
+  options.forEach(([v, label]) => s.add(new Option(label, v)));
+  s.value = value;
+  s.onchange = () => { set(s.value); render(); };
+}
+
+function bulkBar() {
+  const b = $('bulk'); b.replaceChildren(); b.hidden = !selecting;
+  if (!selecting) return;
+  const ids = [...sel], free = ids.filter(id => !(findItem(id) || {}).locked);
+  const run = (op, text) => { const use = op === 'delete' ? free : ids; return use.length && confirm(fa(use.length) + ' مورد: ' + text + (use.length < ids.length ? ' (موارد قفل‌شده‌ی بالادست رد می‌شوند)' : '') + '؟') && act({ action: 'bulk', op, ids: use }, text + ' شد').then(ok => { if (ok) sel.clear(); }); };
+  h('strong', fa(ids.length) + ' مورد انتخاب شده', b);
+  if (tab === 'trash') h('button', 'بازگردانی', b).onclick = () => run('undo', 'بازگردانی');
+  else { h('button', 'انجام', b).onclick = () => run('complete', 'انجام'); h('button', 'فردا', b).onclick = () => free.length && act({ action: 'postpone', ids: free, date: data.calendar[1].jalali }, 'منتقل شد').then(ok => ok && sel.clear()); h('button', 'حذف', b, 'dng').onclick = () => run('delete', 'حذف'); }
+  h('button', 'انتخاب همه‌ی این صفحه', b).onclick = () => { $('list').querySelectorAll('article').forEach(a => a.__id && sel.add(a.__id)); render(); };
+}
+
+function render() {
+  if (prefsFor !== data.user.name) { prefsFor = data.user.name; const p = prefs(); tab = p.start; view = p.view; }
+  document.body.classList.toggle('big', prefs().big); document.body.classList.toggle('nostats', !prefs().stats);
+  buildColors();
+  if (tab === 'chat') markRead();
+  $('login').hidden = true; $('app').hidden = false; $('out').hidden = $('add').hidden = $('pwb').hidden = false;
+  $('ntf').hidden = !window.Notification || Notification.permission !== 'default';
+  $('who').textContent = data.user.name;
+  if (data.version !== EXPECT) { fail('نسخه‌ی سرور (Apps Script) قدیمی است؛ Code.gs و TaskEngine.gs را کامل جایگزین و با New version دوباره Deploy کنید.'); }
+  if (!ym) { const d = data.todayDate.split('/'); ym = [+d[0], +d[1]]; }
+  const s = data.stats, names = data.people.length ? data.people.map(p => p.name) : [data.user.name];
+  const wd = data.done.filter(t => t.completed.slice(0, 10) >= data.since[7] && owners(t).some(n => names.includes(n)));
+  $('stats').replaceChildren();
+  [['کل امروز', s.total], ['انجام‌شده', s.done], ['باقی‌مانده', s.remaining], ['تأخیردار', s.late], ['درصد انجام', s.percent + '٪'],
+    ['انجام ۷ روز اخیر', wd.length], ['به‌موقع', wd.length ? Math.round(100 * wd.filter(onTime).length / wd.length) + '٪' : '—']]
+    .forEach(([k, v]) => { const d = h('div', '', $('stats')); h('b', typeof v === 'number' ? fa(v) : v.replace(/\d+/, x => fa(x)), d); d.append(k); });
+  const tabs = { future: '📅 تقویم', mine: '✅ وظایف من', today: '⏰ امروز و معوق' };
+  const waiting = data.today.concat(data.future).filter(t => (t.confirms || []).length).length;
+  const un = unreadTotal(); tabs.chat = '💬 گفتگو' + (un ? ' (' + fa(un) + ')' : '');
+  const manage = { schedule: '👥 برنامه‌ی افراد' };
+  if (data.people.length) manage.team = '📊 مدیریت تیم' + (waiting ? ' (' + fa(waiting) + ')' : '');
+  if (data.series.length) manage.series = '🔁 سری‌ها';
+  manage.report = '📈 گزارش عملکرد';
+  const more = { done: '✔ انجام‌شده', notes: '📝 یادداشت‌ها', trash: '🗑 سطل' };
+  $('nav').replaceChildren();
+  [['', tabs], ['مدیریت', manage], ['بیشتر', more]].forEach(([title, group]) => {
+    if (title) h('small', title, $('nav'));
+    Object.entries(group).forEach(([k, label]) => { h('button', label, $('nav'), k === tab ? 'on' : '').onclick = () => { tab = k; sel.clear(); render(); }; });
+  });
+  h('button', '⟳ تازه‌سازی', $('nav')).onclick = () => call({ action: 'load' });
+  $('mine').className = person === data.user.name ? 'on' : '';
+  $('selmode').className = selecting ? 'on' : '';
+  $('selmode').hidden = ['team', 'series', 'report', 'notes', 'schedule', 'mine', 'chat'].includes(tab);
+
+  const bar = $('bar'), list = $('list');
+  bar.replaceChildren(); list.replaceChildren();
+  if (!['team', 'series', 'notes', 'trash', 'schedule', 'mine', 'chat'].includes(tab)) {
+    if (data.people.length) pick(bar, [['', 'همه افراد مجاز']].concat(data.people.map(p => [p.name, p.name])), person, v => person = v);
+    const cats = [...new Set(all().map(t => t.category).filter(Boolean))].sort();
+    pick(bar, [['', 'همه دسته‌ها']].concat(cats.map(c => [c, c])), cat, v => cat = v);
+  }
+  if (tab === 'future') {
+    const seg = h('div', '', bar, 'seg');
+    [['month', 'ماه'], ['week', 'هفته'], ['list', 'فهرست']].forEach(([v, label]) => h('button', label, seg, view === v ? 'on' : '').onclick = () => { view = v; wk = 0; render(); });
+    if (view === 'list') pick(bar, [[7, '۷ روز آینده'], [10, '۱۰ روز آینده'], [30, '۳۰ روز آینده']], range, v => range = +v);
+  }
+  if (tab === 'report') pick(bar, [[7, '۷ روز اخیر'], [30, '۳۰ روز اخیر'], [0, 'همه سوابق']], period, v => period = +v);
+  ({ mine: renderMine, schedule: renderSchedule, today: renderToday, future: renderFuture, done: renderDone, notes: renderNotes, chat: renderChat, team: renderTeam, series: renderSeries, report: renderReport, trash: renderTrash })[tab](list);
+  bulkBar();
+  if ($('view').open) fillView();
+}
+
+const dayLabel = date => date < data.todayDate ? 'معوق: ' + date : (data.calendar.find(d => d.jalali === date) ? dayName(data.calendar.find(d => d.jalali === date)) : date);
+function groupPeople(arr) { const m = new Map(); arr.forEach(t => owners(t).filter(n => !schedPerson || n === schedPerson).forEach(n => m.set(n, (m.get(n) || []).concat(t)))); return m; }
+function groupBy(arr, fn) { const m = new Map(); arr.forEach(x => { const k = fn(x); m.set(k, (m.get(k) || []).concat(x)); }); return m; }
+
+/* همه‌ی وظایف خودم: باز، معوق و آینده به‌صورت گروه‌بندی‌شده بر اساس روز */
+function renderMine(list) {
+  const q = $('q').value.trim(), mine = all().filter(t => has(t, data.user.name) && (!q || [t.title, t.note, t.category].some(x => String(x).includes(q))));
+  const open = mine.filter(t => t.st === 'p').sort(byDate);
+  const shownList = mine.filter(t => t.st === 'p' || (t.st === 'd' && t.date >= data.todayDate)).sort(byDate);
+  h('small', fa(open.length) + ' وظیفه‌ی باز دارید. روی هر وظیفه بزنید تا جزئیات و ویرایش را ببینید.', list);
+  groupBy(shownList, t => t.date < data.todayDate ? '0' : t.date).forEach((arr, k) => { h('h4', k === '0' ? 'معوق (' + fa(arr.length) + ')' : dayLabel(k), list); cards(list, arr); });
+  if (!open.length) h('p', 'وظیفه‌ی بازی ندارید. 🎉', list);
+  const done = mine.filter(t => t.st === 'd' && t.date < data.todayDate && t.completed.slice(0, 10) >= data.since[7]).sort((a, b) => b.completed.localeCompare(a.completed));
+  if (done.length) { h('h4', 'انجام‌شده در ۷ روز اخیر', list); cards(list, done); }
+}
+
+/* برنامه: لیستی، بر اساس فرد یا بر اساس روز؛ با فیلتر فرد و روز */
+function renderSchedule(list) {
+  const bar = h('div', '', list, 'bar');
+  pick(bar, [['list', 'لیستی'], ['person', 'بر اساس فرد'], ['date', 'بر اساس روز']], schedMode, v => schedMode = v);
+  if (data.people.length) pick(bar, [['', 'همه افراد']].concat(data.people.map(p => [p.name, p.name])), schedPerson, v => schedPerson = v);
+  pick(bar, [['', 'همه‌ی روزها'], ['late', 'فقط معوق']].concat(data.calendar.map(d => [d.jalali, dayName(d)])), schedDay, v => schedDay = v);
+  if (!schedDay) pick(bar, [[7, 'تا ۷ روز آینده'], [10, 'تا ۱۰ روز آینده'], [30, 'تا ۳۰ روز آینده']], schedRange, v => schedRange = +v);
+  const q = $('q').value.trim(), end = data.calendar[Math.min(schedRange, 30) - 1].jalali;
+  const rows = all().filter(t => (t.st === 'p' || (t.st === 'd' && t.date >= data.todayDate)) && (!schedPerson || has(t, schedPerson)) && (!q || [t.title, t.note, t.category].some(x => String(x).includes(q))) &&
+    (schedDay === 'late' ? t.date < data.todayDate : schedDay ? t.date === schedDay : t.date <= end)).sort(byDate);
+  if (!rows.length) return h('p', 'وظیفه‌ای با این فیلتر نیست.', list);
+  const dateKey = t => t.date < data.todayDate ? '0' : t.date;
+  if (schedMode === 'person') {
+    groupPeople(rows).forEach((arr, name) => { h('h4', name + ' — ' + fa(arr.length) + ' وظیفه', list); cards(list, arr); });
+  } else if (schedMode === 'date') {
+    groupBy(rows, dateKey).forEach((arr, k) => {
+      h('h4', k === '0' ? 'معوق' : dayLabel(k), list);
+      groupPeople(arr).forEach((x, name) => { h('small', name + ' (' + fa(x.length) + ')', list); cards(list, x); });
+    });
+  } else groupBy(rows, dateKey).forEach((arr, k) => { h('h4', k === '0' ? 'معوق (' + fa(arr.length) + ')' : dayLabel(k), list); cards(list, arr); });
+}
+
+function renderToday(list) {
+  const a = items(), open = a.filter(t => t.st === 'p' && t.date <= data.todayDate).sort(byDate);
+  const late = open.filter(t => t.date < data.todayDate || t.late);
+  if (late.length > 1) {
+    const b = h('div', '', list, 'acts');
+    h('button', 'انتقال همه‌ی معوق‌ها به امروز', b).onclick = () => act({ action: 'postpone', ids: late.filter(t => !t.locked).map(t => t.id), date: data.todayDate }, 'منتقل شد');
+    h('button', 'انتقال به فردا', b).onclick = () => act({ action: 'postpone', ids: late.filter(t => !t.locked).map(t => t.id), date: data.calendar[1].jalali }, 'منتقل شد');
+  }
+  cards(list, open, 'وظیفه‌ی باز و معوقی نیست. 🎉');
+  const done = a.filter(t => t.st === 'd' && t.completed.slice(0, 10) === data.todayDate);
+  if (done.length) { h('h4', 'انجام‌شده‌ی امروز', list); cards(list, done); }
+}
+
+function renderDone(list) {
+  const a = items().filter(t => t.st === 'd').sort((x, y) => y.completed.localeCompare(x.completed)), part = a.slice(0, shown);
+  cards(list, part, 'سابقه‌ای نیست.');
+  if (a.length > shown) h('button', 'نمایش بیشتر (' + fa(a.length - shown) + ' مورد)', list).onclick = () => { shown += 40; render(); };
+}
+
+function renderTrash(list) {
+  const a = data.trash.filter(t => !person || has(t, person)).map(t => ({ ...t, st: 't' })).reverse();
+  h('small', 'وظایفی که حذف (لغو) کرده‌اید اینجا می‌مانند و دوباره ساخته نمی‌شوند. با «بازگردانی» به فهرست برمی‌گردند.', list);
+  cards(list, a, 'سطل خالی است.');
+}
+
+function day(grid, date, label, a, max, tall, fri) {
+  const dayItems = a.filter(t => t.date === date).sort(byDate);
+  const cell = h('div', '', grid, 'day' + (tall ? ' tall' : '') + (fri ? ' fri' : '') + (date === data.todayDate ? ' today' : '') + (date === (picked || data.todayDate) ? ' sel' : ''));
+  h('span', label, cell);
+  if (dayItems.length) h('span', ' (' + fa(dayItems.length) + ')', cell, 'cnt');
+  h('button', '+', cell, 'plus sm').onclick = e => { e.stopPropagation(); openForm({ date }); };
+  const dots = h('div', '', cell, 'dots'); dayItems.slice(0, 8).forEach(t => paint(h('i', '', dots), t));
+  dayItems.slice(0, max).forEach(t => {
+    const chip = h('span', (t.time ? hm(t) + ' ' : '') + t.title, cell, 'chip' + (t.st === 'd' ? ' d' : t.late ? ' late' : rank(t) === 0 ? ' p0' : ''));
+    paint(chip, t); chip.title = t.title + ' — ' + t.owner;
+  });
+  if (dayItems.length > max) h('span', '+' + fa(dayItems.length - max) + ' مورد دیگر', cell, 'chip');
+  cell.onclick = () => { picked = date; render(); };
+}
+
+function renderFuture(list) {
+  if (only && !colors.has(only)) only = '';
+  const tools = h('div', '', list, 'bar');
+  h('button', legendOpen ? 'بستن فیلتر رنگ' : '🎨 فیلتر رنگ', tools, 'sm').onclick = () => { legendOpen = !legendOpen; render(); };
+  if (only) h('button', 'فقط: ' + only + ' ✕', tools, 'sm on').onclick = () => { only = ''; render(); };
+  const legend = h('div', '', list, 'legend'); legend.hidden = !legendOpen;
+  colors.forEach((c, title) => {
+    const b = h('button', '', legend, only === title ? 'on' : ''); paint(b, { title });
+    h('span', '', b, 'dot'); b.append(title);
+    b.onclick = () => { only = only === title ? '' : title; legendOpen = false; render(); };
+  });
+  const a = items().filter(t => !only || t.title.trim() === only);
+  if (view === 'list') {
+    const days = data.calendar.slice(0, range), rows = [];
+    days.forEach(d => { const x = a.filter(t => t.date === d.jalali).sort(byDate); if (x.length) { h('h4', dayName(d), list); rows.push(...x); cards(list, x); } });
+    if (!rows.length) h('p', 'وظیفه‌ای در این بازه نیست.', list);
+    return;
+  }
+  const head = h('div', '', list, 'bar'), grid = h('div', '', list); grid.id = 'cal';
+  ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'].forEach((n, i) => h('b', n, grid, i === 6 ? 'fri' : ''));
+  if (view === 'month') {
+    h('button', '‹ ماه بعد', head).onclick = () => { ym = ym[1] === 12 ? [ym[0] + 1, 1] : [ym[0], ym[1] + 1]; render(); };
+    h('strong', MONTHS[ym[1] - 1] + ' ' + fa(ym[0]), head);
+    h('button', 'ماه قبل ›', head).onclick = () => { ym = ym[1] === 1 ? [ym[0] - 1, 12] : [ym[0], ym[1] - 1]; render(); };
+    h('button', 'امروز', head).onclick = () => { ym = null; picked = ''; render(); };
+    const { len, offset } = monthInfo(ym[0], ym[1]);
+    for (let i = 0; i < offset; i++) h('span', '', grid);
+    for (let d = 1; d <= len; d++) day(grid, ym[0] + '/' + p2(ym[1]) + '/' + p2(d), fa(d), a, 3, false, (offset + d - 1) % 7 === 6);
+  } else {
+    const start = addDays(data.todayDate, wk * 7 - (data.calendar[0].weekday + 1) % 7);
+    h('button', '‹ هفته بعد', head).onclick = () => { wk++; render(); };
+    h('strong', start + ' تا ' + addDays(start, 6), head);
+    h('button', 'هفته قبل ›', head).onclick = () => { wk--; render(); };
+    h('button', 'این هفته', head).onclick = () => { wk = 0; picked = ''; render(); };
+    ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'].forEach((n, i) => { const d = addDays(start, i); day(grid, d, d.slice(5), a, 12, true, i === 6); });
+  }
+  const s = picked || data.todayDate, dayItems = a.filter(t => t.date === s).sort(byDate);
+  h('h4', 'وظایف ' + s, list);
+  const box = h('div', '', list);
+  cards(box, dayItems, 'برای این روز وظیفه‌ای نیست.');
+  h('button', '+ وظیفه برای این روز', list).onclick = () => openForm({ date: s });
+}
+
+function renderTeam(list) {
+  const d7 = data.calendar[6].jalali, since = data.since[7], tbl = h('table', '', list);
+  const row = (cells, tag, fn) => { const tr = h('tr', '', tbl, fn ? 'row' : ''); cells.forEach(c => h(tag, c, tr)); if (fn) tr.onclick = fn; return tr; };
+  row(['همکار', 'امروز (انجام/کل)', 'معوق', '۷ روز آینده', 'انجام ۷ روز اخیر', 'به‌موقع'], 'th');
+  data.people.forEach(p => {
+    const next = data.future.filter(t => has(t, p.name) && t.date <= d7).length;
+    const done = data.done.filter(t => has(t, p.name) && t.completed.slice(0, 10) >= since);
+    row([p.name, fa(p.done) + ' / ' + fa(p.total), fa(p.late), fa(next), fa(done.length), done.length ? fa(Math.round(100 * done.filter(onTime).length / done.length)) + '٪' : '—'], 'td', () => { person = p.name; tab = 'today'; render(); });
+  });
+  h('small', 'برای دیدن وظایف هر نفر روی ردیف او بزنید.', list);
+  h('h4', 'بار کاری ۷ روز آینده', list);
+  const days = data.calendar.slice(0, 7), heat = h('table', '', list), hr = h('tr', '', heat);
+  h('th', 'همکار', hr); days.forEach(d => h('th', DAYS[d.weekday].slice(0, 3) + ' ' + d.jalali.slice(8), hr));
+  data.people.forEach(p => {
+    const tr = h('tr', '', heat); h('td', p.name, tr);
+    days.forEach((d, i) => {
+      const n = [].concat(data.today, data.future).filter(t => has(t, p.name) && (i === 0 ? t.date <= d.jalali : t.date === d.jalali)).length;
+      const td = h('td', n ? fa(n) : '', tr);
+      td.style.background = 'rgba(15,76,71,' + Math.min(1, n / 5) + ')'; td.style.color = n >= 3 ? '#fff' : '';
+    });
+  });
+  h('h4', 'انجام‌شده در ۷ روز اخیر (کل تیم)', list);
+  const bars = h('div', '', list, 'bars'), names = data.people.map(p => p.name);
+  const counts = data.week.map(d => data.done.filter(t => owners(t).some(n => names.includes(n)) && t.completed.slice(0, 10) === d).length), mx = Math.max(1, ...counts);
+  data.week.forEach((d, i) => { const r = h('div', d.slice(5), bars), b = h('i', '', r); b.style.width = 'max(2px,' + counts[i] / mx * 60 + '%)'; h('span', fa(counts[i]), r); });
+  h('h4', 'نیازمند توجه (معوق)', list);
+  const late = data.today.filter(t => t.late).map(t => ({ ...t, st: 'p' })).sort(byDate);
+  cards(list, late, 'هیچ وظیفه‌ی معوقی نیست. 🎉');
+  h('h4', 'آخرین فعالیت‌ها', list);
+  const lg = h('table', '', list), lh = h('tr', '', lg);
+  ['زمان', 'کاربر', 'عملیات', 'وظیفه', 'جزئیات'].forEach(x => h('th', x, lh));
+  data.log.slice(0, 25).forEach(l => { const tr = h('tr', '', lg); [l.time.slice(5, 16), l.user, l.action, l.title, l.detail].forEach(x => h('td', x, tr)); });
+}
+
+function renderSeries(list) {
+  const fq = s => s.freq === 'هفتگی' ? 'هر هفته (' + s.weekday + ')' : s.freq === 'ماهانه' ? 'هر ماه (روز ' + fa(s.monthDay) + ')' : 'هر روز';
+  h('small', 'تغییر یک سری روی نوبت‌های باز آینده هم اعمال می‌شود. «توقف» نوبت‌های آینده‌ی همین سری را هم برمی‌دارد.', list);
+  data.series.forEach(s => {
+    const a = h('article', '', list, s.active ? '' : 'done');
+    const top = h('div', '', a, 'top'); h('span', s.title, top, 't'); h('span', s.active ? 'فعال' : 'متوقف', top, 'badge' + (s.active ? '' : ' o'));
+    h('small', [s.people.join('، '), s.category, fq(s), s.time && 'ساعت ' + s.time, 'از ' + s.start, s.end && 'تا ' + s.end].filter(Boolean).join(' | '), a);
+    const acts = h('div', '', a, 'acts');
+    if (s.locked) h('small', '🔒 این سری را مسئول بالاتر تعیین کرده است.', a);
+    else h('button', 'ویرایش سری', acts, 'sm').onclick = () => openForm({ series: s });
+    if (!s.locked) h('button', s.active ? 'توقف و پاک کردن نوبت‌های آینده' : 'فعال‌سازی', acts, 'sm').onclick = () => act({ action: 'pause', sid: s.id, active: !s.active }, s.active ? 'سری متوقف شد' : 'سری فعال شد');
+  });
+}
+
+function renderReport(list) {
+  const since = period ? data.since[period] : '';
+  const done = items().filter(t => t.st === 'd' && t.completed.slice(0, 10) >= since).sort((a, b) => b.completed.localeCompare(a.completed));
+  const names = person ? [person] : data.people.length ? data.people.map(p => p.name) : [data.user.name];
+  h('button', 'خروجی CSV (اکسل)', list).onclick = () => {
+    const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const csv = ['تاریخ,ساعت,عنوان,مسئول,دسته,زمان تکمیل,وضعیت'].concat(done.map(t => [t.date, t.time, t.title, t.owner, t.category, t.completed, onTime(t) ? 'به‌موقع' : 'با تأخیر'].map(q).join(','))).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'report.csv'; a.click();
+  };
+  const tbl = h('table', '', list), row = (cells, tag) => { const tr = h('tr', '', tbl); cells.forEach(c => h(tag, c, tr)); };
+  row(['همکار', 'انجام‌شده', 'به‌موقع', 'با تأخیر', 'معوق فعلی'], 'th');
+  names.forEach(name => {
+    const mine = done.filter(t => has(t, name)), good = mine.filter(onTime).length;
+    row([name, ...[mine.length, good, mine.length - good, data.today.filter(t => has(t, name) && t.late).length].map(fa)], 'td');
+  });
+  h('h4', 'کارهای انجام‌شده', list);
+  const part = done.slice(0, 100);
+  cards(list, part, 'در این بازه کاری ثبت نشده است.');
+}
+
+/* ---------- یادداشت‌های شخصی ---------- */
+function renderNotes(list) {
+  h('small', 'در سامانه فقط خودتان یادداشت‌هایتان را می‌بینید. یک نسخه در گوگل شیت ذخیره می‌شود و مسئول سامانه به آن دسترسی دارد.', list);
+  const ta = h('textarea', '', list); ta.rows = 3; ta.placeholder = 'یادداشت جدید…';
+  const cur = data.notes.find(n => n.id === noteEditing); ta.value = cur ? cur.text : '';
+  const acts = h('div', '', list, 'acts');
+  h('button', noteEditing ? 'ذخیره‌ی تغییر' : 'ثبت یادداشت', acts, 'pri').onclick = async () => {
+    if (!ta.value.trim()) return;
+    if (await call({ action: 'note', note: { id: noteEditing, text: ta.value } })) { noteEditing = ''; render(); }
+  };
+  if (noteEditing) h('button', 'انصراف', acts).onclick = () => { noteEditing = ''; render(); };
+  data.notes.forEach(n => {
+    const b = h('div', '', list, 'note'); h('div', n.text, b); h('small', n.time, b);
+    const a = h('div', '', b, 'acts');
+    h('button', 'ویرایش', a, 'sm').onclick = () => { noteEditing = n.id; render(); };
+    h('button', 'تبدیل به وظیفه', a, 'sm').onclick = () => openForm({ dup: { title: n.text.split('\n')[0].slice(0, 80), category: '', date: data.todayDate, time: '', note: n.text.includes('\n') ? n.text.split('\n').slice(1).join('\n') : '', owner: data.user.name } });
+    h('button', 'حذف', a, 'sm dng').onclick = () => confirm('این یادداشت پاک شود؟') && act({ action: 'noteDelete', id: n.id }, 'یادداشت پاک شد');
+  });
+  if (!data.notes.length) h('p', 'هنوز یادداشتی ندارید.', list);
+}
+
+/* ---------- گفتگو و اعلان ---------- */
+let chat = null, conv = '', draft = '', seenLog = null, seenMsg = new Set(), polling = false, lastPoll = 0;
+const convOf = m => m.to.startsWith('G:') || m.from === chat.me ? m.to : m.from;
+const readKey = c => 'soo-read|' + chat.me + '|' + c;
+const lastRead = c => { try { return localStorage.getItem(readKey(c)) || ''; } catch (e) { return ''; } };
+const unread = c => chat.messages.filter(m => m.from !== chat.me && convOf(m) === c && m.time > lastRead(c)).length;
+const unreadTotal = () => chat ? [...new Set(chat.messages.map(convOf))].reduce((n, c) => n + unread(c), 0) : 0;
+
+function markRead() {
+  if (!chat || !conv || document.hidden) return;
+  const x = chat.messages.filter(m => convOf(m) === conv);
+  if (x.length) try { localStorage.setItem(readKey(conv), x[x.length - 1].time); } catch (e) {}
+}
+
+function notify(title, body) {
+  toast(title);
+  if (!window.Notification || Notification.permission !== 'granted' || !prefs().notify) return;
+  try { const n = new Notification(title, { body, dir: 'rtl', lang: 'fa' }); n.onclick = () => { window.focus(); n.close(); }; } catch (e) {}
+}
+
+async function chatCall(body) {
+  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ token }, body)) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error);
+  applyPoll(out.data);
+}
+
+function applyPoll(d) {
+  const first = seenLog === null, me = d.me;
+  if (first) seenLog = new Set();
+  let changed = false;
+  d.log.slice().reverse().forEach(l => {
+    const k = [l.time, l.user, l.action, l.id, l.title].join('|');
+    if (seenLog.has(k)) return;
+    seenLog.add(k);
+    if (first || l.user === me) return;
+    changed = true;
+    const who = String(l.owner || '').split('،').map(x => x.trim());
+    if (!who.includes(me) && !['انجام', 'منتظر تأیید'].includes(l.action)) return;
+    const verb = { 'ایجاد': 'ایجاد شد', 'ویرایش': 'تغییر کرد', 'انجام': 'انجام شد', 'لغو': 'لغو شد', 'نظر': 'نظر تازه دارد', 'بازگردانی': 'بازگردانده شد', 'برگشت': 'برای اصلاح برگشت خورد', 'منتظر تأیید': 'منتظر تأیید شماست', 'تأیید سهم خود': 'توسط یک نفر تأیید شد' }[l.action] || l.action;
+    notify('«' + l.title + '» ' + verb, 'توسط: ' + l.user + '\nمسئول انجام: ' + l.owner);
+  });
+  d.messages.forEach(m => {
+    if (seenMsg.has(m.id)) return;
+    seenMsg.add(m.id);
+    if (!first && m.from !== me) { const g = d.groups.find(x => 'G:' + x.id === m.to); notify('پیام از ' + m.from + (g ? ' در ' + g.name : ''), m.text.slice(0, 120)); }
+  });
+  const fresh = JSON.stringify([d.messages, d.groups]) !== JSON.stringify(chat && [chat.messages, chat.groups]);
+  chat = d;
+  if (data && fresh && !document.querySelector('dialog[open], .chat .f') && (tab === 'chat' || !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) render();
+  if (changed && data && !busy && !document.querySelector('dialog[open]') && tab !== 'chat') call({ action: 'load' }, true);
+}
+
+async function poll() {
+  if (!token || !data || polling) return;
+  const wait = tab === 'chat' && !document.hidden ? 10000 : 45000;
+  if (Date.now() - lastPoll < wait) return;
+  polling = true; lastPoll = Date.now();
+  try { await chatCall({ action: 'poll' }); } catch (e) { console.warn(e); }
+  polling = false;
+}
+setInterval(poll, 3000);
+$('ntf').onclick = async () => { const p = await Notification.requestPermission(); $('ntf').hidden = p !== 'default'; if (p === 'granted') notify('اعلان‌ها فعال شد', ''); };
+
+function renderChat(list) {
+  if (!chat) { h('p', 'در حال دریافت گفتگوها…', list); return; }
+  const box = h('div', '', list, 'chat'), side = h('div', '', box, 'convs'), main = h('div', '', box);
+  if (data.user.role !== 'کارشناس') h('button', '+ گروه جدید', side, 'pri').onclick = () => groupForm(main);
+  const convs = chat.groups.map(g => ['G:' + g.id, '👥 ' + g.name]).concat(chat.members.filter(n => n !== chat.me).map(n => [n, n]));
+  convs.forEach(([k, label]) => { const n = unread(k); h('button', label + (n && k !== conv ? ' (' + fa(n) + ')' : ''), side, k === conv ? 'on' : '').onclick = () => { conv = k; draft = ''; render(); }; });
+  if (!convs.some(c => c[0] === conv)) { h('p', 'یک گفتگو را انتخاب کنید.', main); return; }
+  const g = chat.groups.find(x => 'G:' + x.id === conv);
+  if (g) {
+    h('small', 'اعضا: ' + g.members.join('، '), main);
+    if (g.creator === chat.me || data.user.role === 'مدیر کل') h('button', 'ویرایش گروه', main, 'sm').onclick = () => groupForm(main, g);
+  }
+  const msgs = h('div', '', main, 'msgs'), items = chat.messages.filter(m => convOf(m) === conv);
+  items.forEach(m => { const b = h('div', '', msgs, 'msg' + (m.from === chat.me ? ' me' : '')); h('small', m.from + ' — ' + m.time.slice(5, 16), b); h('div', m.text, b); });
+  if (!items.length) h('small', 'هنوز پیامی نیست.', msgs);
+  const row = h('div', '', main, 'cm'), inp = h('input', '', row), btn = h('button', 'ارسال', row, 'pri');
+  inp.placeholder = 'پیام…'; inp.value = draft; inp.oninput = () => draft = inp.value;
+  const send = async () => {
+    const text = inp.value.trim(), to = conv;
+    if (!text || btn.disabled) return;
+    btn.disabled = true; draft = '';
+    try { await chatCall({ action: 'send', to, text }); render(); }
+    catch (e) { draft = text; btn.disabled = false; fail(e.message); }
+  };
+  btn.onclick = send; inp.onkeydown = e => { if (e.key === 'Enter') send(); };
+  msgs.scrollTop = msgs.scrollHeight; inp.focus();
+}
+
+function groupForm(box, g) {
+  box.replaceChildren();
+  const f = h('div', '', box, 'f'), name = h('input', '', f); name.placeholder = 'نام گروه'; name.value = g ? g.name : '';
+  const people = chat.members.filter(n => n !== chat.me).map(n => { const l = h('label', '', f), c = h('input', '', l); c.type = 'checkbox'; c.value = n; c.checked = !!g && g.members.includes(n); l.append(' ' + n); return c; });
+  const acts = h('div', '', f, 'acts'), err = h('div', '', f);
+  h('button', 'ذخیره', acts, 'pri').onclick = async () => {
+    try { await chatCall({ action: 'group', group: { id: g && g.id, name: name.value, members: people.filter(c => c.checked).map(c => c.value) } }); render(); }
+    catch (e) { err.textContent = e.message; }
+  };
+  h('button', 'انصراف', acts).onclick = () => render();
+}
+
+/* ---------- فرم وظیفه / سری ---------- */
+let stepRows = [];
+function drawSteps() {
+  const box = $('f-steps'); box.replaceChildren();
+  stepRows.forEach((s, i) => {
+    const r = h('div', '', box, 'step'), c = h('input', '', r), t = h('input', '', r), x = h('button', '✕', r, 'sm');
+    c.type = 'checkbox'; c.checked = s.done; c.onchange = () => s.done = c.checked;
+    t.value = s.text; t.oninput = () => s.text = t.value;
+    x.type = 'button'; x.onclick = () => { stepRows.splice(i, 1); drawSteps(); };
+  });
+}
+function addStep() { const v = $('f-newstep').value.trim(); if (v) { stepRows.push({ done: false, text: v }); $('f-newstep').value = ''; drawSteps(); } $('f-newstep').focus(); }
+
+function openForm(o) {
+  mode = o; key = '';
+  const t = o.t || o.dup, s = o.series, edit = !!o.t;
+  const m = t ? meta(t) : s ? meta({ note: s.note }) : { pr: '', body: '' }, lines = steps(m.body);
+  const opt = (t || s || {}).opt || {};
+  $('f-each').checked = !!opt.each; $('f-approve').checked = !!opt.approve; $('f-optbox').hidden = edit;
+  $('f-private').checked = !s && !!opt.private; $('f-privbox').hidden = !!s;
+  $('d-title').textContent = s ? 'ویرایش سری تکرارشونده' : edit ? 'ویرایش وظیفه' : 'وظیفه جدید';
+  $('f-title').value = (t || s || {}).title || ''; $('f-category').value = (t || s || {}).category || '';
+  $('f-pr').value = m.pr; $('f-note').value = lines.filter(l => l.done === undefined).map(l => l.text).join('\n').trim();
+  stepRows = lines.filter(l => l.done !== undefined).map(l => ({ done: edit && l.done, text: l.text })); drawSteps();
+  $('f-date').value = t ? t.date : o.date || data.todayDate;
+  $('f-time').value = s ? s.time : t && t.time ? hm(t) : '';
+  $('f-end').value = s ? s.end : ''; $('f-freq').value = '';
+  $('f-who').hidden = $('f-datebox').hidden = !!s;
+  $('f-freqbox').hidden = edit || !!s; $('f-endbox').hidden = edit;
+  $('f-people').hidden = false; $('f-owner').hidden = true;
+  const box = $('f-people'); box.replaceChildren();
+  [...new Set(data.assignees.concat(edit ? owners(t) : []))].forEach(n => { const l = h('label', '', box), c = h('input', '', l); c.type = 'checkbox'; c.value = n; c.checked = data.assignees.length === 1 || (t ? has(t, n) : n === data.user.name); l.append(' ' + n); });
+  const ow = $('f-owner'); ow.replaceChildren(); data.assignees.forEach(n => ow.add(new Option(n)));
+  const pk = $('f-pick'); pk.replaceChildren(new Option('انتخاب سریع…', ''));
+  data.calendar.forEach(d => pk.add(new Option(dayName(d), d.jalali)));
+  const dl = $('cats'); dl.replaceChildren();
+  [...new Set(all().map(x => x.category).filter(Boolean))].forEach(c => dl.append(new Option(c)));
+  $('f-private').dispatchEvent(new Event('change'));
+  if (s) $('f-who').hidden = true;
+  $('dmsg').textContent = '';
+  $('dlg').showModal();
+}
+$('add').onclick = () => openForm({});
+$('f-pick').onchange = e => { if (e.target.value) $('f-date').value = e.target.value; };
+$('f-addstep').onclick = addStep;
+$('f-newstep').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addStep(); } };
+$('f-cancel').onclick = () => $('dlg').close();
+$('f-save').onclick = async () => {
+  const v = id => $('f-' + id).value;
+  if ($('f-newstep').value.trim()) addStep();
+  const body = [v('note').trim()].concat(stepRows.filter(s => s.text.trim()).map(s => '[' + (s.done ? 'x' : ' ') + '] ' + s.text.trim())).filter(Boolean).join('\n');
+  const priv = !mode.series && !mode.t && $('f-private').checked;
+  const opt = { each: !priv && $('f-each').checked, approve: !priv && $('f-approve').checked, private: priv };
+  const note = noteOf(v('pr'), body), base = { title: v('title'), category: v('category'), date: v('date'), time: v('time'), note };
+  let ok;
+  if (mode.series) ok = await call({ action: 'series', sid: mode.series.id, fields: { title: base.title, category: base.category, time: base.time, note, end: v('end'), opt } });
+  else if (mode.t) ok = await call({ action: 'edit', id: mode.t.id, fields: { ...base, owners: [...$('f-people').querySelectorAll(':checked')].map(i => i.value) } });
+  else {
+    key = key || newKey();
+    ok = await call({ action: 'add', task: { ...base, opt, key, freq: v('freq'), end: v('end'), people: priv ? [data.user.name] : [...$('f-people').querySelectorAll(':checked')].map(i => i.value) } });
+    if (ok) toast('وظیفه ثبت شد');
+  }
+  if (ok) { key = ''; $('dlg').close(); }
+};
+['title', 'category', 'date', 'time', 'note', 'freq', 'end', 'pr'].forEach(i => $('f-' + i).addEventListener('input', () => key = ''));
+$('f-people').addEventListener('change', () => key = '');
+$('f-private').onchange = e => { key = ''; $('f-who').hidden = e.target.checked; $('f-each').parentElement.hidden = $('f-approve').parentElement.hidden = e.target.checked; };
+
+/* ---------- ورود، رمز، میان‌برها ---------- */
+$('lg-go').onclick = async () => { if (await call({ action: 'login', username: $('lg-user').value, password: $('lg-pass').value })) $('lg-pass').value = ''; };
+$('lg-pass').onkeydown = e => { if (e.key === 'Enter') $('lg-go').click(); };
+$('pwb').onclick = () => {
+  $('pw-old').value = $('pw-new').value = $('un-pass').value = $('pmsg').textContent = ''; $('un-new').value = data.username || ''; $('nm-new').value = data.user.name;
+  const p = prefs();
+  $('s-start').value = p.start; $('s-view').value = p.view; $('s-big').checked = p.big; $('s-stats').checked = p.stats;
+  $('s-notify').checked = p.notify && !!window.Notification && Notification.permission === 'granted';
+  $('pw').showModal();
+};
+['start', 'view', 'big', 'stats'].forEach(k => $('s-' + k).onchange = e => { savePref(k, e.target.type === 'checkbox' ? e.target.checked : e.target.value); if (k === 'view') view = e.target.value; render(); });
+$('s-notify').onchange = async e => {
+  if (e.target.checked && window.Notification && Notification.permission !== 'granted') await Notification.requestPermission();
+  const on = e.target.checked && !!window.Notification && Notification.permission === 'granted';
+  e.target.checked = on; savePref('notify', on);
+};
+$('nm-save').onclick = async () => {
+  const old = data.user.name, p = prefs(), name = $('nm-new').value.trim();
+  if (!name || name === old) return;
+  try { localStorage.setItem('soo-prefs|' + name, JSON.stringify(p)); } catch (e) {}
+  prefsFor = name; chat = null; seenLog = null; person = ''; schedPerson = '';
+  if (await call({ action: 'rename', name })) { $('nm-new').value = data.user.name; $('pmsg').textContent = ''; toast('نام شما تغییر کرد'); }
+  else { prefsFor = old; $('pmsg').textContent = $('msg').textContent; }
+};
+$('un-save').onclick = async () => {
+  if (await call({ action: 'username', username: $('un-new').value, old: $('un-pass').value })) { $('un-pass').value = ''; $('pmsg').textContent = ''; toast('نام کاربری تغییر کرد'); }
+  else $('pmsg').textContent = $('msg').textContent;
+};
+$('pw-cancel').onclick = () => $('pw').close();
+$('pw-save').onclick = async () => {
+  if (await call({ action: 'passwd', old: $('pw-old').value, pass: $('pw-new').value })) { $('pw').close(); toast('رمز عبور تغییر کرد'); }
+  else $('pmsg').textContent = $('msg').textContent;
+};
+$('q').oninput = () => data && render();
+$('mine').onclick = () => { person = person === data.user.name ? '' : data.user.name; render(); };
+$('selmode').onclick = () => { selecting = !selecting; sel.clear(); render(); };
+$('quick').onkeydown = async e => {
+  const title = $('quick').value.trim();
+  if (e.key !== 'Enter' || !title) return;
+  if (await call({ action: 'add', task: { key: newKey(), title, category: '', date: data.todayDate, time: '', freq: '', note: '', people: [data.user.name] } })) { $('quick').value = ''; toast('برای امروز ثبت شد'); }
+};
+document.addEventListener('keydown', e => {
+  if (!data || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('dialog[open]')) return;
+  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openForm({}); }
+  if (e.key === '/') { e.preventDefault(); $('q').focus(); }
+});
+setInterval(() => { if (token && data && !busy && !document.querySelector('dialog[open]') && document.visibilityState === 'visible' && tab !== 'chat') call({ action: 'load' }, true); }, 120000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lastPoll = 0; });
+$('out').onclick = () => { store(null); try { google.accounts.id.disableAutoSelect(); } catch (e) {} location.reload(); };
+token = store();
+if (token) call({ action: 'load' });
+</script>
+</body>
+</html>
